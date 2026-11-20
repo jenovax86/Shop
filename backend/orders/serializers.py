@@ -45,6 +45,23 @@ class OrderSerializer(serializers.ModelSerializer):
         return fields
 
 
+class ChangeAddressSerializer(serializers.Serializer):
+    address = serializers.ResourceRelatedField(
+        queryset=Address.objects.none()
+    )
+
+    def get_fields(self):
+        fields = super().get_fields()
+        request = self.context["request"]
+
+        fields["address"].queryset = Address.objects.filter(
+            user=request.user,
+            deleted_at__isnull=True,
+        )
+
+        return fields
+
+
 class AdminOrderSerializer(OrderSerializer):
     class Meta(OrderSerializer.Meta):
         read_only_fields = ["id", "items"]

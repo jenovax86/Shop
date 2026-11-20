@@ -4,13 +4,12 @@ from django.db import transaction
 from django.utils import timezone
 from rest_framework import viewsets, status
 from rest_framework.decorators import action
-from rest_framework.exceptions import ValidationError, MethodNotAllowed
+from rest_framework.exceptions import ValidationError, MethodNotAllowed, PermissionDenied
 from rest_framework.response import Response
 
 from carts.models import CartItems
-from coupons.models import Coupon
 from orders.models import Order, OrderProduct
-from orders.serializers import AdminOrderSerializer, OrderSerializer
+from orders.serializers import AdminOrderSerializer, OrderSerializer, ChangeAddressSerializer
 from users.mixins import OwnerQuerysetMixin
 from users.permissions import IsAdminOrOwner, is_admin
 
@@ -107,11 +106,44 @@ class OrderViewSet(OwnerQuerysetMixin, viewsets.ModelViewSet):
                 deleted_at__isnull=True,
             ).update(deleted_at=timezone.now())
 
+    def update(self, request, *args, **kwargs):
+        raise MethodNotAllowed("PUT")
+
+    def partial_update(self, request, *args, **kwargs):
+        raise MethodNotAllowed("PATCH")
+
     def perform_destroy(self, request):
         raise MethodNotAllowed("DELETE", "Orders cannot be deleted.")
 
+    @action(detail=True, methods=["post"], url_path="change-address")
+    def change_address(self, request, pk=None):
+        order = self.get_object()
+        print(order)
+
+        if order.user_id != request.user.pk:
+            raise PermissionDenied()
+
+        if order.state != Order.State.PENDING:
+            raise ValidationError(
+                "You cannot change the address of this order."
+            )
+
+        serializer = ChangeAddressSerializer(
+            data=request.data,
+            context=self.get_serializer_context(),
+        )
+        serializer.is_valid(raise_exception=True)
+
+        order.address = serializer.validated_data["address"]
+        order.save(update_fields=["address"])
+
+        return Response(
+            {"detail": "Order address updated successfully."},
+            status=status.HTTP_200_OK,
+        )
+
     @action(detail=True, methods=["post"])
-    def cancel(self, request, pk):
+    def cancel(self, request, pk=None):
         order = self.get_object()
         if order.state != Order.State.PENDING:
             raise ValidationError(
