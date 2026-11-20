@@ -25,6 +25,7 @@ INSTALLED_APPS = [
     "django_filters",
     "django.contrib.contenttypes",
     "django.contrib.auth",
+    "storages",
     "users",
     "categories",
     "products",
@@ -34,7 +35,7 @@ INSTALLED_APPS = [
     "sessions",
     "coupons",
     "auth.apps.AuthConfig",
-    "storages",
+    "payment",
 ]
 
 AUTH_USER_MODEL = "users.User"
