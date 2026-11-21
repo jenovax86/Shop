@@ -33,12 +33,12 @@ class Order(models.Model):
 class OrderProduct(models.Model):
     class Meta:
         db_table = "orders_products"
-        models.UniqueConstraint(fields=['order', 'product'], name='order_product_unique')
+        constraints = [models.UniqueConstraint(fields=['order', 'product', "size", "color",], name='order_product_unique')]
 
     id = models.AutoField(primary_key=True)
     order = models.ForeignKey(Order, on_delete=models.CASCADE)
     product = models.ForeignKey(Product, on_delete=models.CASCADE)
-    quantity = models.IntegerField(default=1)
+    quantity = models.PositiveIntegerField(default=1)
     original_price = models.DecimalField(max_digits=10, decimal_places=2)
     price = models.DecimalField(max_digits=10, decimal_places=2)
     size = models.CharField(

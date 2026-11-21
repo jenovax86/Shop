@@ -35,7 +35,7 @@ INSTALLED_APPS = [
     "sessions",
     "coupons",
     "auth.apps.AuthConfig",
-    "payment",
+    "payments",
 ]
 
 AUTH_USER_MODEL = "users.User"
@@ -43,6 +43,16 @@ SESSION_ENGINE = "django.contrib.sessions.backends.file"
 SESSION_COOKIE_SECURE = False
 SESSION_COOKIE_SAMESITE = "Lax"
 ROOT_URLCONF = "shop.urls"
+ZARINPAL_MERCHANT_ID = os.getenv("ZARINPAL_MERCHANT_ID")
+
+ZARINPAL_SANDBOX = (
+        os.getenv("ZARINPAL_SANDBOX", "True").lower() == "true"
+)
+
+ZARINPAL_REQUEST = os.getenv("ZARINPAL_REQUEST")
+ZARINPAL_STARTPAY = os.getenv("ZARINPAL_STARTPAY")
+ZARINPAL_CALLBACK_URL = os.getenv("ZARINPAL_CALLBACK_URL")
+ZARINPAL_VERIFY = os.getenv("ZARINPAL_VERIFY")
 
 TEMPLATES = [{
     "BACKEND": "django.template.backends.django.DjangoTemplates",

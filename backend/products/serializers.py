@@ -9,19 +9,19 @@ class ProductSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Product
-        fields = ["id", "url", "gender", "category", "name", "size", "price", "color", "discounted_price", ]
+        fields = ["id", "url", "gender", "category", "name", "size", "price", "color", "discount_amount", ]
 
     def validate(self, attrs):
         price = attrs.get("price", getattr(self.instance, "price", None))
-        discounted_price = attrs.get("discounted_price", getattr(self.instance, "discounted_price", None))
+        discount_amount = attrs.get("discount_amount", getattr(self.instance, "discount_amount", None))
 
         if price is None:
             return attrs
 
-        if discounted_price is None:
+        if discount_amount is None:
             return attrs
 
-        if discounted_price > price:
+        if discount_amount > price:
             raise serializers.ValidationError({
                 "discount_price": "Discount price cannot exceed the original price."
             })
