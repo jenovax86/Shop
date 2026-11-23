@@ -14,7 +14,7 @@ class OrderProductSerializer(serializers.ModelSerializer):
         fields = ["id", "order", "product", "quantity", "price", "size", "color"]
         read_only_fields = fields
 
-    included_serializers = {"product": "products.serializers.ProductSerializer"}
+    included_serializers = {"product": "apps.products.serializers.ProductSerializer"}
 
 
 class OrderSerializer(serializers.ModelSerializer):
@@ -25,7 +25,7 @@ class OrderSerializer(serializers.ModelSerializer):
         read_only_fields = ["id", "url", "price", "discounted_price", "user", "state", "items", "deleted_at"]
 
     url = serializers.HyperlinkedIdentityField(view_name="order-detail")
-    included_serializers = {"items": "orders.serializers.OrderProductSerializer"}
+    included_serializers = {"items": "apps.orders.serializers.OrderProductSerializer"}
     cart = serializers.ResourceRelatedField(queryset=Carts.objects.none(), required=True, write_only=True)
     items = serializers.ResourceRelatedField(source="order_product_set", many=True, read_only=True, model=OrderProduct)
     coupon = serializers.ResourceRelatedField(

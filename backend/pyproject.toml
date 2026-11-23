@@ -7,6 +7,7 @@ authors = [
 ]
 requires-python = ">=3.11"
 dependencies = [
+    "django (>=5.2,<5.3)",
     "djangorestframework (>=3.18.3,<4.0.0)",
     "dotenv (>=0.9.9,<0.10.0)",
     "mysqlclient (>=2.3.0,<3.0.0)",

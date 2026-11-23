@@ -5,7 +5,7 @@ from apps.products.models import Product, ProductMedia
 
 class ProductSerializer(serializers.ModelSerializer):
     url = serializers.HyperlinkedIdentityField(view_name="product-detail")
-    included_serializers = {"category": "categories.serializers.CategorySerializer"}
+    included_serializers = {"category": "apps.categories.serializers.CategorySerializer"}
 
     class Meta:
         model = Product

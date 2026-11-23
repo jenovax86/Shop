@@ -34,7 +34,7 @@ def credentials(resource_type, registration=False):
 
 
 class RegistrationDocumentation(OpenApiViewExtension):
-    target_class = "auth.views.RegisterAPIView"
+    target_class = "apps.auth.views.RegisterAPIView"
 
     def view_replacement(self):
         class Documented(self.target_class):
@@ -61,7 +61,7 @@ class RegistrationDocumentation(OpenApiViewExtension):
 
 
 class LoginDocumentation(OpenApiViewExtension):
-    target_class = "auth.views.LoginAPIView"
+    target_class = "apps.auth.views.LoginAPIView"
 
     def view_replacement(self):
         class Documented(self.target_class):
@@ -78,7 +78,7 @@ class LoginDocumentation(OpenApiViewExtension):
 
 
 class RefreshDocumentation(OpenApiViewExtension):
-    target_class = "auth.views.RefreshAPIView"
+    target_class = "apps.auth.views.RefreshAPIView"
 
     def view_replacement(self):
         class Documented(self.target_class):
@@ -92,7 +92,7 @@ class RefreshDocumentation(OpenApiViewExtension):
 
 
 class GoogleLoginDocumentation(OpenApiViewExtension):
-    target_class = "auth.views.GoogleLogin"
+    target_class = "apps.auth.views.GoogleLogin"
 
     def view_replacement(self):
         class Documented(self.target_class):
@@ -107,7 +107,7 @@ class GoogleLoginDocumentation(OpenApiViewExtension):
 
 
 class GoogleCallbackDocumentation(OpenApiViewExtension):
-    target_class = "auth.views.GoogleCallback"
+    target_class = "apps.auth.views.GoogleCallback"
 
     def view_replacement(self):
         class Documented(self.target_class):
@@ -126,7 +126,7 @@ class GoogleCallbackDocumentation(OpenApiViewExtension):
 
 
 class AddressDocumentation(OpenApiViewExtension):
-    target_class = "addresses.views.AddressViewSet"
+    target_class = "apps.addresses.views.AddressViewSet"
 
     def view_replacement(self):
         class Documented(self.target_class):
@@ -172,7 +172,7 @@ class AddressDocumentation(OpenApiViewExtension):
         )(Documented)
 
 class CartDocumentation(OpenApiViewExtension):
-    target_class = "carts.views.CartsViewSet"
+    target_class = "apps.carts.views.CartsViewSet"
 
     def view_replacement(self):
         class Documented(self.target_class):
@@ -218,7 +218,7 @@ class CartDocumentation(OpenApiViewExtension):
 
 
 class ProductMediaDocumentation(OpenApiViewExtension):
-    target_class = "products.views.ProductMediaViewSet"
+    target_class = "apps.products.views.ProductMediaViewSet"
 
     def view_replacement(self):
         class Documented(self.target_class):
@@ -264,7 +264,7 @@ class ProductMediaDocumentation(OpenApiViewExtension):
 
 
 class SessionDocumentation(OpenApiViewExtension):
-    target_class = "sessions.views.SessionViewSet"
+    target_class = "apps.sessions.views.SessionViewSet"
 
     def view_replacement(self):
         class Documented(self.target_class):
@@ -292,7 +292,7 @@ class SessionDocumentation(OpenApiViewExtension):
 
 
 class ProductDocumentation(OpenApiViewExtension):
-    target_class = "products.views.ProductViewSet"
+    target_class = "apps.products.views.ProductViewSet"
 
     def view_replacement(self):
         class Documented(self.target_class):
@@ -338,7 +338,7 @@ class ProductDocumentation(OpenApiViewExtension):
 
 
 class UserDocumentation(OpenApiViewExtension):
-    target_class = "users.views.UserViewSet"
+    target_class = "apps.users.views.UserViewSet"
 
     def view_replacement(self):
         class Documented(self.target_class):
@@ -384,7 +384,7 @@ class UserDocumentation(OpenApiViewExtension):
 
 
 class OrderDocumentation(OpenApiViewExtension):
-    target_class = "orders.views.OrderViewSet"
+    target_class = "apps.orders.views.OrderViewSet"
 
     def view_replacement(self):
         from apps.orders.serializers import AdminOrderSerializer, OrderSerializer
@@ -400,3 +400,74 @@ class OrderDocumentation(OpenApiViewExtension):
                 resource_type_field_name=None,
             ),
         ))(Documented)
+
+class CartItemsDocumentation(OpenApiViewExtension):
+    target_class = "apps.carts.views.CartItemsViewSet"
+
+    def view_replacement(self):
+        class Documented(self.target_class):
+            pass
+
+        return extend_schema_view(
+            list=extend_schema(
+                tags=["Cart Items"],
+                summary="Get cart items",
+                description="Retrieve the items in the user's cart."
+            ),
+            create=extend_schema(
+                tags=["Cart Items"],
+                summary="Add cart item",
+                description="Add a product to the user's cart."
+            ),
+            retrieve=extend_schema(
+                tags=["Cart Items"],
+                summary="Get cart item",
+                description="Retrieve details of a specific cart item."
+            ),
+            update=extend_schema(
+                tags=["Cart Items"],
+                summary="Update cart item",
+                description="Replace an existing cart item."
+            ),
+            partial_update=extend_schema(
+                tags=["Cart Items"],
+                summary="Partially update cart item",
+                description="Update specific fields of an existing cart item."
+            ),
+            destroy=extend_schema(
+                tags=["Cart Items"],
+                summary="Delete cart item",
+                description="Remove an item from the user's cart."
+            ),
+        )(Documented)
+
+
+class PaymentDocumentation(OpenApiViewExtension):
+    target_class = "apps.payments.views.PaymentAPIView"
+
+    def view_replacement(self):
+        class Documented(self.target_class):
+            pass
+
+        return extend_schema_view(
+            post=extend_schema(
+                tags=["Payments"],
+                summary="Create payment request",
+                description="Initiate a payment for the specified order."
+            ),
+        )(Documented)
+
+class PaymentCallbackDocumentation(OpenApiViewExtension):
+    target_class = "apps.payments.views.PaymentCallbackAPIView"
+
+    def view_replacement(self):
+        class Documented(self.target_class):
+            pass
+
+        return extend_schema_view(
+            get=extend_schema(
+                tags=["Payments"],
+                summary="Handle payment callback",
+                description="Handle the payment gateway callback and process the transaction result."
+            ),
+        )(Documented)
