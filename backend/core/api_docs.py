@@ -387,7 +387,7 @@ class OrderDocumentation(OpenApiViewExtension):
     target_class = "orders.views.OrderViewSet"
 
     def view_replacement(self):
-        from orders.serializers import AdminOrderSerializer, OrderSerializer
+        from apps.orders.serializers import AdminOrderSerializer, OrderSerializer
 
         class Documented(self.target_class):
             pass

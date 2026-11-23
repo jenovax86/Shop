@@ -9,7 +9,7 @@ from drf_spectacular_jsonapi.schemas.openapi import JsonApiAutoSchema
 from rest_framework.permissions import AllowAny, SAFE_METHODS
 from rest_framework_json_api.utils import get_resource_type_from_serializer, is_relationship_field
 
-from users.permissions import IsAdminOrReadOnly
+from apps.users.permissions import IsAdminOrReadOnly
 
 MEDIA_TYPE = "application/vnd.api+json"
 ERROR_DOCUMENT = {

@@ -7,8 +7,8 @@ from drf_spectacular.generators import SchemaGenerator
 from drf_spectacular.validation import validate_schema
 from rest_framework.test import APIClient
 
-from users import tests as jsonapi_tests
-from users.tests import MEDIA, document, linkage
+from apps.users import tests as jsonapi_tests
+from apps.users.tests import MEDIA, document, linkage
 
 
 class OpenAPIDocumentationTests(SimpleTestCase):
@@ -202,13 +202,13 @@ class CursorPaginationTests(TestCase):
     client_for = jsonapi_tests.JSONAPIApplicationTests.client_for
 
     def add_products(self, count):
-        from products.models import Product
+        from apps.products.models import Product
         return [Product.objects.create(
             category=self.category, name=f"extra-{i}", size="small", color="red", price=20,
         ) for i in range(count)]
 
     def test_next_and_previous_links_traverse_without_duplicates(self):
-        from products.models import Product
+        from apps.products.models import Product
         self.add_products(24)
         client = self.client_for()
         expected = [str(pk) for pk in Product.objects.order_by("-id").values_list("pk", flat=True)]
@@ -229,7 +229,7 @@ class CursorPaginationTests(TestCase):
         self.assertNotIn("count", first["meta"]["pagination"])
 
     def test_inserts_and_prior_page_deletions_do_not_shift_next_page(self):
-        from products.models import Product
+        from apps.products.models import Product
         self.add_products(15)
         client = self.client_for()
         expected = [str(pk) for pk in Product.objects.order_by("-id").values_list("pk", flat=True)]
@@ -266,7 +266,7 @@ class CursorPaginationTests(TestCase):
         self.assertEqual(client.get("/api/v1/products/?sort=category&page[size]=1").status_code, 200)
 
     def test_cursor_pages_preserve_owner_scope_and_address_ordering(self):
-        from addresses.models import Address
+        from apps.addresses import Address
         for user in (self.owner, self.other):
             for i in range(5):
                 Address.objects.create(user=user, country="country", city="city", province="province", zip_code=str(i))
@@ -291,13 +291,7 @@ class DeleteAcknowledgementTests(TestCase):
     client_for = jsonapi_tests.JSONAPIApplicationTests.client_for
 
     def test_every_delete_returns_json_body_and_schema_matches(self):
-        from addresses.models import Address
-        from carts.models import Carts
-        from categories.models import Category
-        from coupons.models import Coupon
-        from orders.models import Order
-        from products.models import Product
-        from users.models import User
+        from apps.coupons.models import Coupon
 
         schema = SchemaGenerator().get_schema(public=True)
         admin = self.client_for(self.admin)
