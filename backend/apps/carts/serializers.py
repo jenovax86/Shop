@@ -27,7 +27,7 @@ class CartItemsSerializer(serializers.ModelSerializer):
     cart = serializers.ResourceRelatedField(queryset=Carts.objects.none())
     quantity = serializers.IntegerField(min_value=1, required=False, default=1)
     product = serializers.ResourceRelatedField(queryset=Product.objects.filter(deleted_at__isnull=True))
-    included_serializers = {"product": "products.serializers.ProductSerializer"}
+    included_serializers = {"product": "apps.products.serializers.ProductSerializer"}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
