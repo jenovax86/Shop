@@ -66,6 +66,7 @@ docker compose up --build
 Compose starts a MySQL service and waits for its healthcheck before running migrations and starting Django on port `8000`. Database files persist in the `mysql_data` volume. Initial database setup may take several minutes.
 
 Open [Swagger UI](http://127.0.0.1:8000/api/docs/) to explore the API.
+
 Useful commands:
 
 ```bash
