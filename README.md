@@ -9,6 +9,7 @@ backend application; a storefront frontend is not included.
 ## Table of Contents
 - [Features](#features)
 - [Getting Started](#getting-started)
+- [Nginx](#nginx)
 - [Configuration](#configuration)
 - [API Reference](#api-reference)
 - [Usage Examples](#usage-examples)
@@ -94,6 +95,34 @@ poetry run python manage.py createsuperuser
 poetry run python manage.py runserver 127.0.0.1:8000
 ```
 Creating a superuser is optional and useful for testing administrator operations. The API recognizes accounts with `role=admin` or `is_superuser=True` as administrators. The Django admin site is not enabled in the current URL configuration.
+
+
+## Nginx
+
+An example reverse proxy configuration is provided in [backend/deploy/nginx/nginx.conf](backend/deploy/nginx/nginx.conf).
+
+```text
+Client -> Nginx (localhost:8080) -> Django (127.0.0.1:8000)
+```
+
+The supplied configuration:
+
+- Listens on port `8080` for `localhost`.
+- Proxies requests to the backend on `127.0.0.1:8000`.
+- Forwards the host, client IP, proxy chain, and request scheme headers.
+- Sets a maximum request body size of `20M`.
+
+Run the backend first, then install and start Nginx separately. The example is a complete, standalone configuration containing `events` and `http` blocks; use it as the main configuration rather than placing it inside an existing `http` block or `conf.d` include. Adjust `include mime.types;` to the location of `mime.types` in your Nginx installation.
+
+Validate and start it using an absolute configuration path:
+
+```bash
+nginx -t -c /absolute/path/to/Shop/backend/deploy/nginx/nginx.conf
+nginx -c /absolute/path/to/Shop/backend/deploy/nginx/nginx.conf
+```
+
+Open [Swagger through Nginx](http://localhost:8080/api/docs/).
+
 ## Configuration
 
 Django loads environment variables from `backend/.env`. Use the variable names below when completing the template:
